@@ -62,7 +62,7 @@ export default function HeroSlider() {
   const slide = heroSlides[activeIndex]
 
   return (
-    <section className="relative w-full overflow-hidden" style={{ height: '100svh', minHeight: '640px' }}>
+    <section className="relative w-full overflow-hidden h-[70svh] min-h-[448px] md:h-[100svh] md:min-h-[640px]">
 
       <Swiper
         modules={[Autoplay, EffectFade, Navigation, Pagination]}
@@ -107,7 +107,7 @@ export default function HeroSlider() {
         <div className="container-wide w-full">
           <div style={{ maxWidth: '720px' }}>
             <AnimatePresence mode="wait">
-              <motion.div key={activeIndex} className="flex flex-col gap-4 pointer-events-auto">
+              <motion.div key={activeIndex} className="flex flex-col gap-3 sm:gap-4 pointer-events-auto">
 
                 {/* Badge */}
                 <motion.div custom={0} variants={textVariants} initial="hidden" animate="visible">
@@ -120,7 +120,7 @@ export default function HeroSlider() {
                   variants={textVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-4xl sm:text-5xl lg:text-6xl font-black leading-none text-white"
+                  className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-none text-white"
                   style={{ fontFamily: 'var(--font-display, var(--font-sans))', letterSpacing: '-0.02em' }}
                 >
                   {slide.title}{' '}
@@ -142,7 +142,7 @@ export default function HeroSlider() {
                   variants={textVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-base sm:text-lg leading-relaxed"
+                  className="text-sm sm:text-base lg:text-lg leading-relaxed"
                   style={{ color: 'rgba(255,255,255,0.75)', maxWidth: '560px' }}
                 >
                   {slide.subtitle}
@@ -152,11 +152,11 @@ export default function HeroSlider() {
                 {slide.stat && (
                   <motion.div custom={3} variants={textVariants} initial="hidden" animate="visible">
                     <div
-                      className="inline-flex items-center gap-3 px-4 py-2 rounded-xl"
+                      className="inline-flex items-center gap-3 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl"
                       style={{ background: 'rgba(14,165,233,0.15)', border: '1px solid rgba(14,165,233,0.35)' }}
                     >
-                      <span className="text-2xl font-black text-white font-mono">{slide.stat.value}</span>
-                      <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                      <span className="text-xl sm:text-2xl font-black text-white font-mono">{slide.stat.value}</span>
+                      <span className="text-[10px] sm:text-xs font-semibold tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.6)' }}>
                         {slide.stat.label}
                       </span>
                     </div>
@@ -169,13 +169,13 @@ export default function HeroSlider() {
                   variants={textVariants}
                   initial="hidden"
                   animate="visible"
-                  className="flex flex-wrap gap-3 pt-2"
+                  className="flex flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2"
                 >
-                  <Link href={slide.cta1.href} className="btn-primary flex items-center gap-2">
+                  <Link href={slide.cta1.href} className="btn-primary flex items-center gap-1 sm:gap-2 text-sm sm:text-base px-3 py-1.5 sm:px-4 sm:py-2">
                     {slide.cta1.label}
                     <ArrowRight size={16} />
                   </Link>
-                  <Link href={slide.cta2.href} className="btn-outline-light flex items-center gap-2">
+                  <Link href={slide.cta2.href} className="btn-outline-light flex items-center gap-1 sm:gap-2 text-sm sm:text-base px-3 py-1.5 sm:px-4 sm:py-2">
                     {slide.cta2.label}
                   </Link>
                 </motion.div>
@@ -186,10 +186,10 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* Custom nav arrows */}
+      {/* Custom nav arrows - hidden on mobile */}
       <button
         ref={prevRef}
-        className="absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full transition-all"
+        className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full transition-all"
         style={{
           background: 'rgba(255,255,255,0.1)',
           border: '1px solid rgba(255,255,255,0.2)',
@@ -202,7 +202,7 @@ export default function HeroSlider() {
       </button>
       <button
         ref={nextRef}
-        className="absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full transition-all"
+        className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full transition-all"
         style={{
           background: 'rgba(255,255,255,0.1)',
           border: '1px solid rgba(255,255,255,0.2)',
@@ -215,21 +215,21 @@ export default function HeroSlider() {
       </button>
 
       {/* Slide counter */}
-      <div className="absolute bottom-10 right-6 lg:right-10 z-20 flex items-center gap-2">
-        <span className="text-white font-bold text-sm tabular-nums">{String(activeIndex + 1).padStart(2, '0')}</span>
-        <div className="w-12 h-px" style={{ background: 'rgba(255,255,255,0.3)' }}>
+      <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-10 lg:right-10 z-20 flex items-center gap-2">
+        <span className="text-white font-bold text-xs sm:text-sm tabular-nums">{String(activeIndex + 1).padStart(2, '0')}</span>
+        <div className="w-8 sm:w-12 h-px" style={{ background: 'rgba(255,255,255,0.3)' }}>
           <div
             className="h-full transition-all duration-300"
             style={{ width: `${((activeIndex + 1) / heroSlides.length) * 100}%`, background: '#0ea5e9' }}
           />
         </div>
-        <span className="text-sm tabular-nums" style={{ color: 'rgba(255,255,255,0.4)' }}>
+        <span className="text-xs sm:text-sm tabular-nums" style={{ color: 'rgba(255,255,255,0.4)' }}>
           {String(heroSlides.length).padStart(2, '0')}
         </span>
       </div>
 
-      {/* Scroll hint */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 animate-bounce">
+      {/* Scroll hint - hidden on mobile */}
+      <div className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 animate-bounce">
         <div className="w-px h-8" style={{ background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.4))' }} />
         <span className="text-[10px] font-semibold tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.35)' }}>
           Scroll
